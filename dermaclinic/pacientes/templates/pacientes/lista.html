@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary"><i class="bi bi-people"></i> Directorio de Pacientes</h2>
+    <a href="{% url 'crear_paciente' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus"></i> Nuevo Paciente
+    </a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" class="row g-2">
+            <div class="col-md-10">
+                <input type="text" name="q" class="form-control" placeholder="Buscar por nombre o apellido..." value="{{ request.GET.q }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-dark w-100">Buscar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Paciente</th>
+                        <th>Edad / Género</th>
+                        <th>Contacto</th>
+                        <th class="text-end pe-4">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pacientes %}
+                    <tr>
+                        <td class="ps-4">
+                            <a href="{% url 'detalle_paciente' p.id %}" class="text-decoration-none fw-bold text-dark">
+                                {{ p.apellido }}, {{ p.nombre }}
+                            </a>
+                        </td>
+                        <td>
+                            {{ p.fecha_nacimiento|timesince }} 
+                            <small class="text-muted">({{ p.genero }})</small>
+                        </td>
+                        <td>
+                            <div><i class="bi bi-telephone"></i> {{ p.telefono }}</div>
+                            <small class="text-muted">{{ p.email }}</small>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{% url 'crear_consulta' p.id %}" class="btn btn-sm btn-success me-1">
+                                <i class="bi bi-plus-circle"></i> Consulta
+                            </a>
+                            <a href="{% url 'detalle_paciente' p.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Ver Ficha
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">
+                            No se encontraron pacientes.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

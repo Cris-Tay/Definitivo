@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Consulta: {{ consulta.paciente.nombre }} — {{ consulta.fecha }}</h2>
+
+<p><strong>Motivo:</strong> {{ consulta.motivo }}</p>
+<p><strong>Diagnóstico:</strong> {{ consulta.diagnostico }}</p>
+<p><strong>Tratamiento:</strong> {{ consulta.tratamiento }}</p>
+
+<hr>
+<h3>Imágenes</h3>
+<div>
+    {% for img in consulta.imagenes.all %}
+        <div style="display:inline-block; margin:8px; text-align:center;">
+            <img src="{{ img.imagen.url }}" width="180"><br>
+            <small>{{ img.descripcion }}</small>
+        </div>
+    {% empty %}
+        <p>No hay imágenes aún.</p>
+    {% endfor %}
+</div>
+
+<hr>
+<h3>Agregar imagen</h3>
+<form method="POST" enctype="multipart/form-data" action="{% url 'agregar_imagen' consulta.id %}">
+    {% csrf_token %}
+    {{ imagen_form.as_p }}
+    <button type="submit">Subir imagen</button>
+</form>
+
+{% endblock %}

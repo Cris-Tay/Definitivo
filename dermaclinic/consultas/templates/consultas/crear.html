@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h2>Nueva consulta — {{ paciente.nombre }} {{ paciente.apellido }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar consulta</button>
+</form>
+
+{% endblock %}

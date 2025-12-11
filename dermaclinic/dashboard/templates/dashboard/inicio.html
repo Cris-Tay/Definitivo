@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-speedometer2"></i> Panel de Control
+        </h2>
+        <p class="text-muted mb-0">
+            Bienvenido, <strong>Dr. {{ user.first_name|default:user.username }}</strong>. 
+            Hoy es {{ fecha_hoy|date:"l d de F" }}.
+        </p>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'crear_paciente' %}" class="btn btn-primary shadow-sm">
+            <i class="bi bi-person-plus-fill"></i> Nuevo Paciente
+        </a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm border-start border-4 border-primary h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted fw-bold text-uppercase mb-1">Pacientes</h6>
+                        <h2 class="mb-0 fw-bold text-dark">{{ total_pacientes }}</h2>
+                    </div>
+                    <div class="fs-1 text-primary opacity-25">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm border-start border-4 border-success h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted fw-bold text-uppercase mb-1">Consultas</h6>
+                        <h2 class="mb-0 fw-bold text-dark">{{ total_consultas }}</h2>
+                    </div>
+                    <div class="fs-1 text-success opacity-25">
+                        <i class="bi bi-journal-medical"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history"></i> Pacientes Recientes</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for p in ultimos_pacientes %}
+                    <a href="{% url 'detalle_paciente' p.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-bold">{{ p.nombre }} {{ p.apellido }}</span>
+                            <br>
+                            <small class="text-muted">{{ p.telefono|default:"Sin teléfono" }}</small>
+                        </div>
+                        <span class="badge bg-light text-dark border">Ver Ficha</span>
+                    </a>
+                {% empty %}
+                    <div class="text-center p-4">
+                        <p class="text-muted mb-0">No hay pacientes registrados aún.</p>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="card-footer bg-white text-center">
+                <a href="{% url 'lista_pacientes' %}" class="text-decoration-none small fw-bold">Ver todos los pacientes &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-activity"></i> Últimas Consultas</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for c in ultimas_consultas %}
+                    <a href="{% url 'detalle_consulta' c.id %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1 text-truncate" style="max-width: 200px;">{{ c.motivo }}</h6>
+                            <small class="text-muted">{{ c.fecha|date:"d/m H:i" }}</small>
+                        </div>
+                        <small class="text-primary mb-1">
+                            <i class="bi bi-person"></i> {{ c.paciente.nombre }} {{ c.paciente.apellido }}
+                        </small>
+                    </a>
+                {% empty %}
+                    <div class="text-center p-4">
+                        <p class="text-muted mb-0">No hay consultas registradas aún.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
